@@ -47,6 +47,7 @@ import com.jackob.dvz.util.mm
 import com.jackob.dvz.util.name
 import com.jackob.dvz.util.repair
 import com.jackob.dvz.util.resetAll
+import com.jackob.dvz.util.sync
 import com.jackob.dvz.util.updateItem
 import com.jackob.dvz.util.withPrefix
 import com.sk89q.worldedit.bukkit.BukkitAdapter
@@ -131,6 +132,21 @@ class AttackState(
 
     private val wavesScheduler = WavesScheduler(dwarfTeam)
 
+    private var gameStopTask: BukkitTask? = null
+
+    private fun runGameStopTask() {
+        var timer = 10
+        gameStopTask = sync(delay = TimeUnit.SECONDS(1), period = TimeUnit.SECONDS(1)) {
+            timer--
+            if (dwarfTeam.getOnlineCount() > 0) {
+                cancel()
+                gameStopTask = null
+            } else if (timer <= 0 ) {
+                handleLastDwarfDeath(0)
+            }
+        }
+    }
+
     private fun startCounter(): BukkitTask {
         return async(period = TimeUnit.SECONDS(1)) {
             timeElapsed++
@@ -174,7 +190,10 @@ class AttackState(
         )
         shrineManager.startShrineTicking()
         goldVault.canDirectlyDeposit = false
-        dwarfTeam.onMemberQuit = { count -> handleLastDwarfDeath(count) }
+        dwarfTeam.onMemberQuit = ::handleLastDwarfDeath
+        if (dwarfTeam.getOnlineCount() == 0) {
+            runGameStopTask()
+        }
 
         super.onEnter()
     }
@@ -197,6 +216,7 @@ class AttackState(
         counterTask = null
         onlinePlayers.clear()
         spectators.clear()
+        gameStopTask?.cancel()
 
         super.onLeave()
     }
@@ -464,7 +484,7 @@ class AttackState(
             dwarfTeam.removeMember(player)
             zombieTeam.addMember(player)
         } else if (isActiveZombie(player)) {
-            killedMonsters++;
+            killedMonsters++
 
             causingPlayer?.takeIf { isActiveDwarf(it) }?.let {
                 Bukkit.getPluginManager().callEvent(ZombieDeathEvent(it, player))
