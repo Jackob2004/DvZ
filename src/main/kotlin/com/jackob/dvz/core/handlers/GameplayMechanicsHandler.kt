@@ -116,12 +116,12 @@ class GameplayMechanicsHandler : CoreHandler {
     fun onBlockBreak(event: BlockBreakEvent) {
         val player = event.player
         event.expToDrop = 0
+        event.isDropItems = false
 
         if (GameManager.getPlayerTeam(player) != TeamType.DWARF) return
 
         val blockType = event.block.type
         if (blockType.name.endsWith("_ORE") || blockType == Material.GRAVEL) {
-            event.isDropItems = false
             val goldDropBase = ConfigStorage.GOLD_COLLECT_BASELINE
             val goldAmount = if (blockType == Material.GRAVEL) 1 else Random.nextInt(goldDropBase, goldDropBase * 2)
             Bukkit.getPluginManager().callEvent(DwarfGoldCollectEvent(player, goldAmount))
@@ -129,6 +129,10 @@ class GameplayMechanicsHandler : CoreHandler {
 
         if (blockType == Material.GRAVEL) {
             player.inventory.addItem(ItemStack(Material.COBBLESTONE))
+        }
+
+        if (Tag.LOGS.isTagged(blockType)) {
+            player.inventory.addItem(ItemStack(Material.ARROW, 24))
         }
     }
 
