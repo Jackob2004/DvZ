@@ -23,6 +23,8 @@ import org.bukkit.Material
 import org.bukkit.NamespacedKey
 import org.bukkit.Sound
 import org.bukkit.Tag
+import org.bukkit.block.Block
+import org.bukkit.block.BlockFace
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
 import org.bukkit.event.EventPriority
@@ -71,6 +73,8 @@ class GameplayMechanicsHandler : CoreHandler {
             PotionEffectType.MINING_FATIGUE,
             PotionEffectType.DARKNESS
         )
+
+        private val rackFaces = arrayOf(BlockFace.WEST, BlockFace.EAST, BlockFace.NORTH, BlockFace.SOUTH, BlockFace.UP)
     }
 
     private fun handleObtainableItems(clickedBlock: Material): Pair<ItemStack, Sound>? {
@@ -112,6 +116,17 @@ class GameplayMechanicsHandler : CoreHandler {
         }
     }
 
+    fun isDwarfRack(block: Block): Boolean {
+        if (obtainables.any { it.key == block.type }) return true
+
+        for (face in rackFaces) {
+            val relativeBlock = block.getRelative(face).type
+            if (Tag.RAILS.isTagged(relativeBlock) || relativeBlock == Material.LADDER) return true
+        }
+
+        return false
+    }
+
     @EventHandler
     fun onBlockBreak(event: BlockBreakEvent) {
         val player = event.player
@@ -133,6 +148,10 @@ class GameplayMechanicsHandler : CoreHandler {
 
         if (Tag.LOGS.isTagged(blockType)) {
             player.inventory.addItem(ItemStack(Material.ARROW, 24))
+        }
+
+        if (isDwarfRack(event.block)) {
+            event.isCancelled = true
         }
     }
 
