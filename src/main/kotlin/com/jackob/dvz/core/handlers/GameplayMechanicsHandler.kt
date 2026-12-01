@@ -30,9 +30,12 @@ import org.bukkit.event.EventHandler
 import org.bukkit.event.EventPriority
 import org.bukkit.event.block.Action
 import org.bukkit.event.block.BlockBreakEvent
+import org.bukkit.event.block.BlockExplodeEvent
 import org.bukkit.event.block.BlockPlaceEvent
 import org.bukkit.event.enchantment.PrepareItemEnchantEvent
 import org.bukkit.event.entity.EntityChangeBlockEvent
+import org.bukkit.event.entity.EntityExplodeEvent
+import org.bukkit.event.entity.EntityPickupItemEvent
 import org.bukkit.event.entity.PotionSplashEvent
 import org.bukkit.event.inventory.CraftItemEvent
 import org.bukkit.event.inventory.PrepareAnvilEvent
@@ -42,6 +45,7 @@ import org.bukkit.inventory.EquipmentSlot
 import org.bukkit.inventory.ItemStack
 import org.bukkit.persistence.PersistentDataType
 import org.bukkit.potion.PotionEffectType
+import kotlin.math.PI
 import kotlin.random.Random
 
 private const val EQUIPMENT_COOLDOWN = 500L
@@ -128,15 +132,28 @@ class GameplayMechanicsHandler : CoreHandler {
     }
 
     @EventHandler
+    fun onItemPickUp(e: EntityPickupItemEvent) {
+        if (obtainables.any { it.key == e.item.itemStack.type}) {
+            e.isCancelled = true
+            e.item.remove()
+        }
+    }
+
+    @EventHandler
     fun onBlockBreak(event: BlockBreakEvent) {
+        if (isDwarfRack(event.block)) {
+            event.isCancelled = true
+            return
+        }
+
         val player = event.player
         event.expToDrop = 0
-        event.isDropItems = false
 
         if (GameManager.getPlayerTeam(player) != TeamType.DWARF) return
 
         val blockType = event.block.type
         if (blockType.name.endsWith("_ORE") || blockType == Material.GRAVEL) {
+            event.isDropItems = false
             val goldDropBase = ConfigStorage.GOLD_COLLECT_BASELINE
             val goldAmount = if (blockType == Material.GRAVEL) 1 else Random.nextInt(goldDropBase, goldDropBase * 2)
             Bukkit.getPluginManager().callEvent(DwarfGoldCollectEvent(player, goldAmount))
@@ -147,12 +164,10 @@ class GameplayMechanicsHandler : CoreHandler {
         }
 
         if (Tag.LOGS.isTagged(blockType)) {
+            event.isDropItems = false
             player.inventory.addItem(ItemStack(Material.ARROW, 24))
         }
 
-        if (isDwarfRack(event.block)) {
-            event.isCancelled = true
-        }
     }
 
     @EventHandler

@@ -65,7 +65,7 @@ class LobbyStateHandler : CoreHandler {
         val leaderboardSpawnLoc = MapStorage.LEADERBOARD_SPAWN
         if (leaderboardSpawnLoc != null) {
             HotspotManager.addHotspot(leaderboardSpawnLoc)
-            displayLobbyLeaderboard(leaderboardSpawnLoc.add(0.0, 0.8, 0.0))
+            displayLobbyLeaderboard(leaderboardSpawnLoc.clone().add(0.0, 0.8, 0.0))
         } else {
             logger.info("Leaderboard location was not set in the maps.yml file!!!, use /dvz-set-lobby-loc <name> command")
         }

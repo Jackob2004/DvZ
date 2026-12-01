@@ -135,7 +135,7 @@ class AttackState(
     private var gameStopTask: BukkitTask? = null
 
     private fun runGameStopTask() {
-        var timer = 10
+        var timer = 60
         gameStopTask = sync(delay = TimeUnit.SECONDS(1), period = TimeUnit.SECONDS(1)) {
             timer--
             if (dwarfTeam.getOnlineCount() > 0) {
