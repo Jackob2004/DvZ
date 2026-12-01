@@ -85,6 +85,10 @@ class RestartState(private val lobbyStateHandler: LobbyStateHandler, private val
 
     override fun getPlayerTeam(player: Player): TeamType? = null
 
+    override fun startNextPhase(): Boolean {
+        return false
+    }
+
     private fun startCountdown(): BukkitTask {
         check(countdownTask == null) { "You cannot start final countdown twice!" }
 

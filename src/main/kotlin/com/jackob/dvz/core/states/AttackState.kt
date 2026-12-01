@@ -430,6 +430,11 @@ class AttackState(
         GameManager.setGameState(RestartState(lobbyStateHandler, lobbyRulesHandler))
     }
 
+    override fun startNextPhase(): Boolean {
+        GameOverEvent(timeElapsed).callEvent()
+        GameManager.setGameState(RestartState(lobbyStateHandler, lobbyRulesHandler))
+        return true
+    }
 
     @EventHandler
     fun onPlayerJoin(event: PlayerJoinEvent) {

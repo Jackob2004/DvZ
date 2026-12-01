@@ -8,7 +8,7 @@ import com.jackob.dvz.command.SetLobbyLocCommand
 import com.jackob.dvz.command.SetupMapCommand
 import com.jackob.dvz.command.ShowPlayerStatsCommand
 import com.jackob.dvz.command.TestCommand
-import com.jackob.dvz.command.ZombieReleaseCommand
+import com.jackob.dvz.command.PhaseSkipCommand
 import com.jackob.dvz.core.GameManager
 import com.jackob.dvz.core.equipment.EquipmentRegister
 import com.jackob.dvz.kits.KitConfigsCache
@@ -46,7 +46,7 @@ class DvZ : JavaPlugin() {
         registerCommand("dvz-delete-map", DeleteMapCommand())
         registerCommand("dvz-map-reroll", MapRerollCommand())
         registerCommand("dvz-map-set", MapSetCommand())
-        registerCommand("dvz-release-zombie", ZombieReleaseCommand())
+        registerCommand("dvz-skip-phase", PhaseSkipCommand())
         registerCommand("stats", ShowPlayerStatsCommand())
         registerCommand("dvz-test", TestCommand())
 

@@ -2,7 +2,6 @@ package com.jackob.dvz.core
 
 import com.jackob.dvz.core.handlers.LobbyStateHandler
 import com.jackob.dvz.core.states.GameState
-import com.jackob.dvz.core.states.PreparationState
 import com.jackob.dvz.core.states.RecruitingState
 import com.jackob.dvz.core.statistics.PlayerLevelManager
 import com.jackob.dvz.core.statistics.StatisticsManager
@@ -58,10 +57,8 @@ object GameManager {
         return true
     }
 
-    fun releaseZombies() : Boolean {
-        val preparationState = gameState as? PreparationState ?: return false
-
-        return preparationState.startNextPhase()
+    fun startNextPhase(): Boolean {
+        return gameState.startNextPhase()
     }
 
     fun getPlayerTeam(player: Player) : TeamType? {

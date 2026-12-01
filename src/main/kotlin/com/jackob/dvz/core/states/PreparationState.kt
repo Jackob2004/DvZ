@@ -203,7 +203,7 @@ class PreparationState(
         kit.startDisguise(player)
     }
 
-    fun startNextPhase(): Boolean {
+    override fun startNextPhase(): Boolean {
         if (countdownTask == null) return false
         if (countdownTask!!.isCancelled) return false
 

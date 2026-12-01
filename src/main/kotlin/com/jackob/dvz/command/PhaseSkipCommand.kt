@@ -7,19 +7,19 @@ import io.papermc.paper.command.brigadier.BasicCommand
 import io.papermc.paper.command.brigadier.CommandSourceStack
 import org.bukkit.entity.Player
 
-class ZombieReleaseCommand : BasicCommand {
+class PhaseSkipCommand : BasicCommand {
 
     override fun execute(source: CommandSourceStack, args: Array<out String>) {
         val player = source.sender as? Player ?: return
 
-        if (GameManager.releaseZombies()) {
-            player.sendMessage("<green> monsters released".withPrefix().mm())
+        if (GameManager.startNextPhase()) {
+            player.sendMessage("<green> phase skipped successfully".withPrefix().mm())
         } else {
-            player.sendMessage("<red> could not release zombies!".withPrefix().mm())
+            player.sendMessage("<red> could not proceeded with the next phase!".withPrefix().mm())
         }
     }
 
     override fun permission(): String {
-        return "dvz.zombie-release"
+        return "dvz.skip-phase"
     }
 }

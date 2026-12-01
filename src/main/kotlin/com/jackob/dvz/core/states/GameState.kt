@@ -16,4 +16,6 @@ sealed interface GameState : Listener, StatisticsProducer {
     }
 
     fun getPlayerTeam(player: Player) : TeamType?
+
+    fun startNextPhase(): Boolean
 }

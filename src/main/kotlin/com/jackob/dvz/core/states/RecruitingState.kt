@@ -116,6 +116,10 @@ class RecruitingState(var gameMap: GameMap, private val lobbyStateHandler: Lobby
 
     override fun getPlayerTeam(player: Player): TeamType? = null
 
+    override fun startNextPhase(): Boolean {
+        return false
+    }
+
     private fun includeHeroKits() {
         heroPicker?.let {
             it.retrieveHeroes().forEach { hero ->
