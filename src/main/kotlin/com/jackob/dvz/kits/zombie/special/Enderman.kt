@@ -107,7 +107,7 @@ class Enderman(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(int
         val darknessEffect = PotionEffect(PotionEffectType.DARKNESS, 5 * 20, 0, false, false)
 
         for (p in location.getNearbyPlayers(effectRange)) {
-            if (GameManager.getPlayerTeam(p) != TeamType.DWARF) continue
+            if (GameManager.getPlayerTeam(p) == TeamType.ZOMBIE) continue
 
             p.addPotionEffect(darknessEffect)
         }
@@ -165,7 +165,7 @@ class Enderman(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(int
 
             for (e in currPoint.getNearbyEntities(step, step, step)) {
                 val dwarfEnemy = e as? Player ?: continue
-                if (GameManager.getPlayerTeam(dwarfEnemy) != TeamType.DWARF) continue
+                if (GameManager.getPlayerTeam(dwarfEnemy) == TeamType.ZOMBIE) continue
                 if (dwarfEnemy.uniqueId == ownerId) continue
 
                 enemies.add(dwarfEnemy)
@@ -344,7 +344,7 @@ class Enderman(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(int
         }
 
         private fun startRemovalTask() {
-            removalTask = sync(delay = TimeUnit.SECONDS(MAX_HEALTH.toLong())) {
+            removalTask = sync(delay = TimeUnit.SECONDS((MAX_HEALTH * 4).toLong())) {
                 removePortal()
             }
         }

@@ -150,7 +150,7 @@ class Zombie(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
 
         val upgrades = UpgradesManager.create(ZombieUpgrade.entries.size, 3, ZombiePath.entries.size) {
             tier(0) {
-                upgrade(ZombieUpgrade.INFECTION_I, UpgradeType.PASSIVE_ABILITY, 1, ZombiePath.UNDEAD) {
+                upgrade(ZombieUpgrade.INFECTION_I, UpgradeType.PASSIVE_ABILITY, 60, ZombiePath.UNDEAD) {
                     icon = createItem(Material.POISONOUS_POTATO) {
                         name = "<dark_purple>Infection"
                         description = """
@@ -168,7 +168,7 @@ class Zombie(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
                     }
                 }
 
-                upgrade(ZombieUpgrade.HARDENED_FLESH_I, UpgradeType.MODIFIER, 1, ZombiePath.GIANT) {
+                upgrade(ZombieUpgrade.HARDENED_FLESH_I, UpgradeType.MODIFIER, 60, ZombiePath.GIANT) {
                     icon = createItem(Material.COPPER_CHESTPLATE) {
                         name = "<green>Hardened flesh"
                         description = """
@@ -184,7 +184,7 @@ class Zombie(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
                     }
                 }
 
-                upgrade(ZombieUpgrade.LEADERSHIP_I, UpgradeType.PASSIVE_ABILITY, 1, ZombiePath.CAPTAIN) {
+                upgrade(ZombieUpgrade.LEADERSHIP_I, UpgradeType.PASSIVE_ABILITY, 60, ZombiePath.CAPTAIN) {
                     icon = createItem(Material.GOLDEN_HELMET) {
                         name = "<gold>Leadership"
                         description = """
@@ -201,7 +201,7 @@ class Zombie(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
                     }
                 }
 
-                upgrade(ZombieUpgrade.RAW_DAMAGE_I, UpgradeType.MODIFIER, 1) {
+                upgrade(ZombieUpgrade.RAW_DAMAGE_I, UpgradeType.MODIFIER, 20) {
                     icon = createItem(Material.IRON_SWORD) {
                         name = "<gold>Raw damage"
                         description = """
@@ -220,7 +220,7 @@ class Zombie(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
             }
 
             tier(1) {
-                upgrade(ZombieUpgrade.LEAP_I, UpgradeType.ACTIVE_ABILITY, 1, ZombiePath.UNDEAD) {
+                upgrade(ZombieUpgrade.LEAP_I, UpgradeType.ACTIVE_ABILITY, 115, ZombiePath.UNDEAD) {
                     icon = createItem(Material.RABBIT_FOOT) {
                         name = "<gold>Leap"
                         description = """
@@ -253,7 +253,7 @@ class Zombie(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
                     }
                 }
 
-                upgrade(ZombieUpgrade.BIG_BOY_I, UpgradeType.MODIFIER, 1, ZombiePath.GIANT) {
+                upgrade(ZombieUpgrade.BIG_BOY_I, UpgradeType.MODIFIER, 115, ZombiePath.GIANT) {
                     icon = createItem(Material.IRON_CHESTPLATE) {
                         name = "<gold>Big boy"
                         description = """
@@ -279,7 +279,7 @@ class Zombie(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
                     }
                 }
 
-                upgrade(ZombieUpgrade.BANNER_CARRIER_I, UpgradeType.ACTIVE_ABILITY, 1, ZombiePath.CAPTAIN) {
+                upgrade(ZombieUpgrade.BANNER_CARRIER_I, UpgradeType.ACTIVE_ABILITY, 115, ZombiePath.CAPTAIN) {
                     icon = createItem(Material.GREEN_BANNER) {
                         name = "<gold>Banner carrier"
                         description = """
@@ -332,7 +332,7 @@ class Zombie(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
                     }
                 }
 
-                upgrade(ZombieUpgrade.TOUGH_FLESH_I, UpgradeType.MODIFIER, 1) {
+                upgrade(ZombieUpgrade.TOUGH_FLESH_I, UpgradeType.MODIFIER, 40) {
                     icon = createItem(Material.ROTTEN_FLESH) {
                         name = "<gold>Tough flesh"
                         description = """
@@ -350,7 +350,7 @@ class Zombie(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
             }
 
             tier(2) {
-                upgrade(ZombieUpgrade.GRAVEYARD_I, UpgradeType.PASSIVE_ABILITY, 1, ZombiePath.UNDEAD) {
+                upgrade(ZombieUpgrade.GRAVEYARD_I, UpgradeType.PASSIVE_ABILITY, 170, ZombiePath.UNDEAD) {
                     icon = createItem(Material.RED_CANDLE) {
                         name = "<white>Graveyard"
                         description = """
@@ -401,7 +401,7 @@ class Zombie(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
 
                 }
 
-                upgrade(ZombieUpgrade.SLEDGEHAMMER_I, UpgradeType.ACTIVE_ABILITY, 1, ZombiePath.GIANT) {
+                upgrade(ZombieUpgrade.SLEDGEHAMMER_I, UpgradeType.ACTIVE_ABILITY, 170, ZombiePath.GIANT) {
                     icon = createItem(Material.MACE) {
                         name = "<white>Sledgehammer"
                         description = """
@@ -424,7 +424,7 @@ class Zombie(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
                     }
                 }
 
-                upgrade(ZombieUpgrade.DESPERATE_CRY_I, UpgradeType.PASSIVE_ABILITY, 1, ZombiePath.CAPTAIN) {
+                upgrade(ZombieUpgrade.DESPERATE_CRY_I, UpgradeType.PASSIVE_ABILITY, 170, ZombiePath.CAPTAIN) {
                     icon = createItem(Material.GHAST_TEAR) {
                         name = "<white>Desperate cry"
                         description = """
@@ -475,7 +475,7 @@ class Zombie(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
 
                 }
 
-                upgrade(ZombieUpgrade.MINER_I, UpgradeType.MODIFIER, 1) {
+                upgrade(ZombieUpgrade.MINER_I, UpgradeType.MODIFIER, 40) {
                     icon = createItem(Material.GOLDEN_PICKAXE) {
                         name = "<white>Miner"
                         description = """

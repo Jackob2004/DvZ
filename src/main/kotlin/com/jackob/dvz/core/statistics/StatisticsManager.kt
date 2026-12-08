@@ -32,10 +32,10 @@ import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.max
 
-private const val FETCH_URL = "http://127.0.0.1:9698/api/player/"
-private const val SAVE_URL = "http://127.0.0.1:9698/api/players/update"
-private const val LEADERBOARD_URL = "http://127.0.0.1:9698/api/players/leaderboard"
-private const val GAME_INFO_URL = "http://127.0.0.1:9698/api/livegame/update"
+private const val FETCH_URL = "http://dvz-web:9698/api/player/"
+private const val SAVE_URL = "http://dvz-web:9698/api/players/update"
+private const val LEADERBOARD_URL = "http://dvz-web:9698/api/players/leaderboard"
+private const val GAME_INFO_URL = "http://dvz-web:9698/api/livegame/update"
 
 class StatisticsManager(private val levelManager: PlayerLevelManager) : Listener {
 

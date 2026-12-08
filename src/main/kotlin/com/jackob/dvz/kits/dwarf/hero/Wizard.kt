@@ -7,6 +7,7 @@ import com.jackob.dvz.core.objects.AIZombieScheduler
 import com.jackob.dvz.core.objects.DarknessManager
 import com.jackob.dvz.kits.BaseKit
 import com.jackob.dvz.kits.Disguisable
+import com.jackob.dvz.kits.KitsManager
 import com.jackob.dvz.kits.TeamType
 import com.jackob.dvz.util.*
 import com.jackob.dvz.util.CombinationUtil.ClickType.LEFT
@@ -159,7 +160,7 @@ class Wizard(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
         val potionEffect = PotionEffect(PotionEffectType.NAUSEA, 6 * 20, 2, false, false)
         val locVector = location.toVector()
         for (e in location.getNearbyLivingEntities(BOULDER_WAVE_RADIUS.toDouble())) {
-            if (e is Player && GameManager.getPlayerTeam(e) == TeamType.DWARF) continue
+            if (e is Player && (GameManager.getPlayerTeam(e) == TeamType.DWARF || KitsManager.getKit(e) == null)) continue
             if (e !is Player && e.type != AIZombieScheduler.MOB_TYPE) continue
 
             e.damage(10.0, wizardPlayer)
@@ -254,7 +255,7 @@ class Wizard(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
      */
     private fun Location.areaEffect(radius: Double = 1.5, applyEffect: (LivingEntity) -> Unit) {
         for (e in getNearbyLivingEntities(radius)) {
-            if (e is Player && GameManager.getPlayerTeam(e) == TeamType.DWARF) continue
+            if (e is Player && (GameManager.getPlayerTeam(e) == TeamType.DWARF || KitsManager.getKit(e) == null)) continue
             if (e !is Player && e.type != AIZombieScheduler.MOB_TYPE) continue
 
             applyEffect(e)

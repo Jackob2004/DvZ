@@ -53,7 +53,7 @@ class MapSetupProcess @Throws(IllegalStateException::class) constructor(
             ?: throw IllegalStateException("Internal error, could not manage regions for the world: $processWorldName")
 
     init {
-        regionManager.setRegions(emptyMap())
+        regionManager.regions = emptyMap()
         try {
             regionManager.saveChanges()
         } catch (e: StorageException) {
@@ -125,10 +125,15 @@ class MapSetupProcess @Throws(IllegalStateException::class) constructor(
         when (regionId.replace(regex, "")) {
             "zombie-spawn" -> configureZombieSpawnRegion(region)
             "dwarf-spawn", "zombie-area", "inner-shrine" -> configureBasicRegionProtection(region)
+            "outer-shrine" -> configureDefaultRegion(region)
         }
 
         regionManager.addRegion(region)
         requiredRegions!![idx].isSet = true
+    }
+
+    private fun configureDefaultRegion(region: ProtectedCuboidRegion) = with(region) {
+        setFlag(Flags.PVP, StateFlag.State.ALLOW)
     }
 
     private fun configureZombieSpawnRegion(region: ProtectedCuboidRegion) = with(region) {

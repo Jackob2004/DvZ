@@ -29,6 +29,7 @@ import org.bukkit.event.Listener
 import org.bukkit.event.entity.EntityDamageByEntityEvent
 import org.bukkit.event.entity.EntityTargetEvent
 import org.bukkit.inventory.ItemStack
+import org.bukkit.potion.PotionEffect
 import org.bukkit.potion.PotionEffectType
 import org.bukkit.scheduler.BukkitTask
 import java.util.ArrayDeque
@@ -57,6 +58,7 @@ class AIZombieScheduler(private val onlinePlayers: Collection<Player>, regions: 
 
         private const val BASE_OPERATIONS = 2
         private val MULTIPLIER = ConfigStorage.AI_ZOMBIE_MULTIPLIER
+        private val potionEffect = PotionEffect(PotionEffectType.WEAKNESS, Int.MAX_VALUE, 1, false, false)
     }
 
     private fun spawningOperationsCap(): Int =
@@ -82,6 +84,7 @@ class AIZombieScheduler(private val onlinePlayers: Collection<Player>, regions: 
                 isPatrolLeader = false
                 equipment.helmet = null
                 canPickupItems = false
+                addPotionEffect(potionEffect)
             }
         }
 

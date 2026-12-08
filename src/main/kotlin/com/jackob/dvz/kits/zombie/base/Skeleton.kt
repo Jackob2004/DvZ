@@ -85,7 +85,7 @@ class Skeleton(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(int
 
         val upgrades = UpgradesManager.create(SkeletonUpgrade.entries.size, 3, SkeletonPath.entries.size) {
             tier(0) {
-                upgrade(SkeletonUpgrade.CLOAK_I, UpgradeType.ACTIVE_ABILITY, 1, SkeletonPath.INFILTRATOR) {
+                upgrade(SkeletonUpgrade.CLOAK_I, UpgradeType.ACTIVE_ABILITY, 60, SkeletonPath.INFILTRATOR) {
                     icon = createItem(Material.POTION) {
                         name = "<aqua>Cloak"
                         description = """
@@ -106,7 +106,7 @@ class Skeleton(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(int
                     }
                 }
 
-                upgrade(SkeletonUpgrade.ARMORY_I, UpgradeType.MODIFIER, 1, SkeletonPath.SHARPSHOOTER) {
+                upgrade(SkeletonUpgrade.ARMORY_I, UpgradeType.MODIFIER, 60, SkeletonPath.SHARPSHOOTER) {
                     icon = createItem(Material.CHAINMAIL_CHESTPLATE) {
                         name = "<dark_aqua>Armory"
                         description = """
@@ -128,7 +128,7 @@ class Skeleton(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(int
                     }
                 }
 
-                upgrade(SkeletonUpgrade.LEATHER_QUIVER_I, UpgradeType.MODIFIER, 1) {
+                upgrade(SkeletonUpgrade.LEATHER_QUIVER_I, UpgradeType.MODIFIER, 20) {
                     icon = createItem(Material.ARROW) {
                         name = "<white>Leather Quiver"
                         description = """
@@ -148,7 +148,7 @@ class Skeleton(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(int
             }
 
             tier(1) {
-                upgrade(SkeletonUpgrade.SLIM_BLADE_I, UpgradeType.MODIFIER, 1, SkeletonPath.INFILTRATOR) {
+                upgrade(SkeletonUpgrade.SLIM_BLADE_I, UpgradeType.MODIFIER, 115, SkeletonPath.INFILTRATOR) {
                     icon = createItem(Material.COPPER_SWORD) {
                         name = "<aqua>Slim Blade"
                         description = """
@@ -176,7 +176,7 @@ class Skeleton(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(int
 
                 }
 
-                upgrade(SkeletonUpgrade.POISONED_ARROW_I, UpgradeType.MODIFIER, 1, SkeletonPath.SHARPSHOOTER) {
+                upgrade(SkeletonUpgrade.POISONED_ARROW_I, UpgradeType.MODIFIER, 115, SkeletonPath.SHARPSHOOTER) {
                     icon = createItem(Material.TIPPED_ARROW) {
                         name = "<dark_aqua>Poisoned Arrow"
                         description = """
@@ -201,7 +201,7 @@ class Skeleton(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(int
 
                 }
 
-                upgrade(SkeletonUpgrade.BAG_OF_BONES_I, UpgradeType.PASSIVE_ABILITY, 1) {
+                upgrade(SkeletonUpgrade.BAG_OF_BONES_I, UpgradeType.PASSIVE_ABILITY, 40) {
                     icon = createItem(Material.BONE) {
                         name = "<white>Bag Of Bones"
                         description = """
@@ -228,7 +228,7 @@ class Skeleton(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(int
             }
 
             tier(2) {
-                upgrade(SkeletonUpgrade.ABRUPT_MOVEMENTS_I, UpgradeType.ACTIVE_ABILITY, 1, SkeletonPath.INFILTRATOR) {
+                upgrade(SkeletonUpgrade.ABRUPT_MOVEMENTS_I, UpgradeType.ACTIVE_ABILITY, 170, SkeletonPath.INFILTRATOR) {
                     icon = createItem(Material.FEATHER) {
                         name = "<aqua>Abrupt Movements"
                         description = """
@@ -285,7 +285,7 @@ class Skeleton(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(int
                     }
                 }
 
-                upgrade(SkeletonUpgrade.FIXED_TARGET_I, UpgradeType.PASSIVE_ABILITY, 1, SkeletonPath.SHARPSHOOTER) {
+                upgrade(SkeletonUpgrade.FIXED_TARGET_I, UpgradeType.PASSIVE_ABILITY, 170, SkeletonPath.SHARPSHOOTER) {
                     icon = createItem(Material.TARGET) {
                         name = "<dark_aqua>Fixed Target"
                         description = """
@@ -322,7 +322,7 @@ class Skeleton(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(int
                     }
                 }
 
-                upgrade(SkeletonUpgrade.SKINLESS_I, UpgradeType.MODIFIER, 1) {
+                upgrade(SkeletonUpgrade.SKINLESS_I, UpgradeType.MODIFIER, 40) {
                     icon = createItem(Material.BONE_MEAL) {
                         name = "<white>Skinless"
                         description = """

@@ -101,6 +101,6 @@ class PlayerLevelManager : Listener {
         DWARF_KILL(10),
         ZOMBIE_KILL(3),
         AI_ZOMBIE_KILL(1),
-        SHRINE_KILL(4)
+        SHRINE_KILL(2)
     }
 }

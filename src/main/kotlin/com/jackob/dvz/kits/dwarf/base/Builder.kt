@@ -234,9 +234,9 @@ class Builder(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inte
 
     enum class BuildingType(val buildingName: String, val cost: Int, val limit: Int, val buildingTimeInSeconds: Int) {
         BALLISTA("<red>Ballista", 150, 2, 10),
-        MORTAR("<dark_red>Mortar", 300, 1, 12),
-        SUPPLY_BOX("<light_purple>Supply Box", 80, 3, 6),
-        MAGIC_DOORS("<dark_aqua>Magic Doors", 100, 3, 8);
+        MORTAR("<dark_red>Mortar", 210, 1, 12),
+        SUPPLY_BOX("<light_purple>Supply Box", 40, 3, 6),
+        MAGIC_DOORS("<dark_aqua>Magic Doors", 85, 3, 8);
 
         private fun sanitizedName(): String {
             return buildingName.lowercase().replace('-', ' ')
@@ -718,7 +718,7 @@ class Builder(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inte
             shootingTask = sync(period = TimeUnit.TICKS(20)) {
 
                 for (e in location.getNearbyLivingEntities(range)) {
-                    if (e is Player && GameManager.getPlayerTeam(e) == TeamType.DWARF) continue
+                    if (e is Player && (GameManager.getPlayerTeam(e) == TeamType.DWARF || KitsManager.getKit(e) == null)) continue
                     else if (e !is Player && e.type != AIZombieScheduler.MOB_TYPE) continue
 
                     val targetLoc = e.eyeLocation
@@ -779,7 +779,7 @@ class Builder(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inte
 
             shootingTask = sync(period = TimeUnit.SECONDS(8)) {
                 for (e in baseLoc.getNearbyLivingEntities(range)) {
-                    if (e is Player && GameManager.getPlayerTeam(e) == TeamType.DWARF) continue
+                    if (e is Player && (GameManager.getPlayerTeam(e) == TeamType.DWARF || KitsManager.getKit(e) == null)) continue
                     else if (e !is Player && e.type != AIZombieScheduler.MOB_TYPE) continue
 
                     targets.add(e)

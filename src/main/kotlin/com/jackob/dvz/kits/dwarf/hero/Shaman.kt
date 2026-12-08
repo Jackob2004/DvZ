@@ -7,6 +7,7 @@ import com.jackob.dvz.core.objects.AIZombieScheduler
 import com.jackob.dvz.core.objects.DarknessManager
 import com.jackob.dvz.kits.BaseKit
 import com.jackob.dvz.kits.Disguisable
+import com.jackob.dvz.kits.KitsManager
 import com.jackob.dvz.kits.TeamType
 import com.jackob.dvz.util.*
 import com.jackob.dvz.util.CombinationUtil.ClickType.*
@@ -150,6 +151,8 @@ class Shaman(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
     private fun onTotemTick() {
         val location = totem!!.location
         for (entity in location.getNearbyLivingEntities(TOTEM_RANGE)) {
+            if (entity is Player && KitsManager.getKit(entity) == null) continue
+
             if (entity is Player && GameManager.getPlayerTeam(entity) == TeamType.DWARF) {
                 entity.addPotionEffect(totemPositiveEffect)
             } else if (entity.type == AIZombieScheduler.MOB_TYPE || (entity is Player && GameManager.getPlayerTeam(entity) == TeamType.ZOMBIE)) {
@@ -239,7 +242,7 @@ class Shaman(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
             var counter = 3
             sync(period = TimeUnit.SECONDS(1)) {
                 for (e in totemLoc.getNearbyLivingEntities(TOTEM_RANGE)) {
-                    if (e is Player && GameManager.getPlayerTeam(e) == TeamType.DWARF) continue
+                    if (e is Player && (GameManager.getPlayerTeam(e) == TeamType.DWARF || KitsManager.getKit(e) == null)) continue
                     if (e !is Player && e.type != AIZombieScheduler.MOB_TYPE) continue
 
                     val vector = e.location.toVector().subtract(totemVector).normalize().multiply(3.0)
@@ -267,7 +270,7 @@ class Shaman(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
             var counter = 5
             sync(period = TimeUnit.SECONDS(1)) {
                 for (e in totemLoc.getNearbyLivingEntities(TOTEM_RANGE)) {
-                    if (e is Player && GameManager.getPlayerTeam(e) == TeamType.DWARF) continue
+                    if (e is Player && GameManager.getPlayerTeam(e) != TeamType.ZOMBIE) continue
                     if (e !is Player && e.type != AIZombieScheduler.MOB_TYPE) continue
 
                     val vector = totemVector.clone().subtract(e.location.toVector()).normalize().multiply(2.5)
@@ -289,7 +292,7 @@ class Shaman(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
 
     private fun dealDamage(location: Location, radius: Double, damageSource: Player) {
         for (e in location.getNearbyLivingEntities(radius)) {
-            if (e is Player && GameManager.getPlayerTeam(e) == TeamType.DWARF) continue
+            if (e is Player && GameManager.getPlayerTeam(e) != TeamType.ZOMBIE) continue
             if (e !is Player && e.type != AIZombieScheduler.MOB_TYPE) continue
 
             e.damage(3.0, damageSource)

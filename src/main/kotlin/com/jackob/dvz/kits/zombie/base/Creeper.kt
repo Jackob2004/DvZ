@@ -139,7 +139,7 @@ class Creeper(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inte
 
         val upgrades = UpgradesManager.create(CreeperUpgrades.entries.size, 3, CreeperPath.entries.size) {
             tier(0) {
-                upgrade(CreeperUpgrades.SHALLOW_WOUND_I, UpgradeType.PASSIVE_ABILITY, 1, CreeperPath.TRICKSTER) {
+                upgrade(CreeperUpgrades.SHALLOW_WOUND_I, UpgradeType.PASSIVE_ABILITY, 60, CreeperPath.TRICKSTER) {
                     icon = createItem(Material.ROTTEN_FLESH) {
                         name = "<light_purple>Shallow Wound"
                         description = """
@@ -158,7 +158,7 @@ class Creeper(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inte
                     }
                 }
 
-                upgrade(CreeperUpgrades.WALL_CRUSHER_I, UpgradeType.ACTIVE_ABILITY, 1, CreeperPath.DEMOLISHER) {
+                upgrade(CreeperUpgrades.WALL_CRUSHER_I, UpgradeType.ACTIVE_ABILITY, 60, CreeperPath.DEMOLISHER) {
                     icon = createItem(Material.IRON_INGOT) {
                         name = "<green>Wall Crusher"
                         description = """
@@ -181,7 +181,7 @@ class Creeper(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inte
                     }
                 }
 
-                upgrade(CreeperUpgrades.HARDENING_I, UpgradeType.MODIFIER, 1) {
+                upgrade(CreeperUpgrades.HARDENING_I, UpgradeType.MODIFIER, 20) {
                     icon = createItem(Material.SHIELD) {
                         name = "<white>Hardening"
                         description = """
@@ -201,7 +201,7 @@ class Creeper(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inte
             }
 
             tier(1) {
-                upgrade(CreeperUpgrades.SHEEPS_CLOTHING_I, UpgradeType.PASSIVE_ABILITY, 1, CreeperPath.TRICKSTER) {
+                upgrade(CreeperUpgrades.SHEEPS_CLOTHING_I, UpgradeType.PASSIVE_ABILITY, 115, CreeperPath.TRICKSTER) {
                     icon = createItem(Material.WHITE_WOOL) {
                         name = "<light_purple>Sheep's Clothing"
                         description = """
@@ -234,7 +234,7 @@ class Creeper(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inte
                     }
                 }
 
-                upgrade(CreeperUpgrades.CHAIN_REACTION_I, UpgradeType.PASSIVE_ABILITY, 1, CreeperPath.DEMOLISHER) {
+                upgrade(CreeperUpgrades.CHAIN_REACTION_I, UpgradeType.PASSIVE_ABILITY, 115, CreeperPath.DEMOLISHER) {
                     icon = createItem(Material.TNT_MINECART) {
                         name = "<green>Chain Reaction"
                         description = """
@@ -279,7 +279,7 @@ class Creeper(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inte
                     }
                 }
 
-                upgrade(CreeperUpgrades.NITROGLYCERIN_I, UpgradeType.MODIFIER, 1) {
+                upgrade(CreeperUpgrades.NITROGLYCERIN_I, UpgradeType.MODIFIER, 40) {
                     icon = createItem(Material.TNT) {
                         name = "<white>Nitroglycerin"
                         description = """
@@ -300,7 +300,7 @@ class Creeper(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inte
             }
 
             tier(2) {
-                upgrade(CreeperUpgrades.HAVOC_I, UpgradeType.PASSIVE_ABILITY, 1, CreeperPath.TRICKSTER) {
+                upgrade(CreeperUpgrades.HAVOC_I, UpgradeType.PASSIVE_ABILITY, 170, CreeperPath.TRICKSTER) {
                     icon = createItem(Material.FIRE_CHARGE) {
                         name = "<light_purple>Havoc"
                         description = """
@@ -331,7 +331,7 @@ class Creeper(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inte
                     }
                 }
 
-                upgrade(CreeperUpgrades.REVENGE_I, UpgradeType.PASSIVE_ABILITY, 1, CreeperPath.DEMOLISHER) {
+                upgrade(CreeperUpgrades.REVENGE_I, UpgradeType.PASSIVE_ABILITY, 170, CreeperPath.DEMOLISHER) {
                     icon = createItem(Material.TNT) {
                         name = "<green>Revenge"
                         description = """
@@ -360,7 +360,7 @@ class Creeper(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inte
                     }
                 }
 
-                upgrade(CreeperUpgrades.ADRENALINE_I, UpgradeType.PASSIVE_ABILITY, 1) {
+                upgrade(CreeperUpgrades.ADRENALINE_I, UpgradeType.PASSIVE_ABILITY, 40) {
                     icon = createItem(Material.LINGERING_POTION) {
                         name = "<white>Adrenaline"
                         description = """

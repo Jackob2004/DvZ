@@ -228,7 +228,7 @@ class GameplayMechanicsHandler : CoreHandler {
             }
 
             Material.DARK_OAK_LOG if (clickedBlock == Material.IRON_BARS) -> {
-                item = createItem(Material.LEATHER) {
+                item = createItem(Material.FEATHER) {
                     name = "<gray>Planks"
                     description = """
                       <white> [Right]<gray> click on saw to turn them into sticks
@@ -237,7 +237,7 @@ class GameplayMechanicsHandler : CoreHandler {
                 soundEffect = Sound.UI_STONECUTTER_TAKE_RESULT
             }
 
-            Material.LEATHER if (clickedBlock == Material.IRON_BARS) -> {
+            Material.FEATHER if (clickedBlock == Material.IRON_BARS) -> {
                 item = createItem(Material.STICK, 3) {
                     name = "<gray>Stick"
                     description = """
