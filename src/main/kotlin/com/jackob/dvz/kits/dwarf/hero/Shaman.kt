@@ -270,7 +270,7 @@ class Shaman(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
             var counter = 5
             sync(period = TimeUnit.SECONDS(1)) {
                 for (e in totemLoc.getNearbyLivingEntities(TOTEM_RANGE)) {
-                    if (e is Player && GameManager.getPlayerTeam(e) != TeamType.ZOMBIE) continue
+                    if (e is Player && (GameManager.getPlayerTeam(e) == TeamType.DWARF || KitsManager.getKit(e) == null)) continue
                     if (e !is Player && e.type != AIZombieScheduler.MOB_TYPE) continue
 
                     val vector = totemVector.clone().subtract(e.location.toVector()).normalize().multiply(2.5)
@@ -292,7 +292,7 @@ class Shaman(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
 
     private fun dealDamage(location: Location, radius: Double, damageSource: Player) {
         for (e in location.getNearbyLivingEntities(radius)) {
-            if (e is Player && GameManager.getPlayerTeam(e) != TeamType.ZOMBIE) continue
+            if (e is Player && (GameManager.getPlayerTeam(e) == TeamType.DWARF || KitsManager.getKit(e) == null)) continue
             if (e !is Player && e.type != AIZombieScheduler.MOB_TYPE) continue
 
             e.damage(3.0, damageSource)
