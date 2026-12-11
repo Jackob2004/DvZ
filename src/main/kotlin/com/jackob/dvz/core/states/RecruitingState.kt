@@ -120,6 +120,11 @@ class RecruitingState(var gameMap: GameMap, private val lobbyStateHandler: Lobby
         return false
     }
 
+    override fun fullKitSelectionMenu(player: Player): Boolean {
+        openKitSelectionMenu(player) { it.team == TeamType.DWARF }
+        return true
+    }
+
     private fun includeHeroKits() {
         heroPicker?.let {
             it.retrieveHeroes().forEach { hero ->
@@ -180,11 +185,14 @@ class RecruitingState(var gameMap: GameMap, private val lobbyStateHandler: Lobby
         HotspotManager.removeHotspot(dwarfSpawn, zombieSpawn, oil, sawmill, goldmine)
     }
 
-    private fun openKitSelectionMenu(player: Player) {
+    private fun openKitSelectionMenu(
+        player: Player,
+        predicate: (KitType) -> Boolean = { !it.isHero && it.team == TeamType.DWARF }
+    ) {
         val playerId = player.uniqueId
 
         val basicDwarfKits = KitType.entries
-            .filter { !it.isHero && it.team == TeamType.DWARF }
+            .filter { predicate(it) }
             .map {
                 it.toItem {
                     if (selectedKits[playerId] != null && selectedKits[playerId] == it) {

@@ -72,7 +72,7 @@ class Warrior(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inte
 
     object WarriorListener : Listener {
         init {
-            DvZ.Companion.INSTANCE.server.pluginManager.registerEvents(this, DvZ.Companion.INSTANCE)
+            DvZ.INSTANCE.server.pluginManager.registerEvents(this, DvZ.INSTANCE)
         }
 
         @EventHandler

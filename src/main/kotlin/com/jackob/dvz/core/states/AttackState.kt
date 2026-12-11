@@ -139,7 +139,7 @@ class AttackState(
 
     companion object {
         private val fallenShrineProtectionBuff = PotionEffect(PotionEffectType.RESISTANCE, 5 * 20, 10)
-        private val fallenShrineStrengthBuff= PotionEffect(PotionEffectType.STRENGTH, 5 * 20, 10)
+        private val fallenShrineStrengthBuff = PotionEffect(PotionEffectType.STRENGTH, 5 * 20, 10)
         private val fallenShrineDebuff = PotionEffect(PotionEffectType.POISON, 5 * 20, 1)
     }
 
@@ -150,7 +150,7 @@ class AttackState(
             if (dwarfTeam.getOnlineCount() > 0) {
                 cancel()
                 gameStopTask = null
-            } else if (timer <= 0 ) {
+            } else if (timer <= 0) {
                 handleLastDwarfDeath(0)
             }
         }
@@ -301,9 +301,11 @@ class AttackState(
         return Pair(upgrades, upgradeMenuTitle)
     }
 
-    private fun createKitSelectionMenu(): PagerMenu {
+    private fun createKitSelectionMenu(
+        predicate: (KitType) -> Boolean = { !it.isHero && it.team == TeamType.ZOMBIE }
+    ): PagerMenu {
         val basicZombieKits = KitType.entries
-            .filter { !it.isHero && it.team == TeamType.ZOMBIE }
+            .filter { predicate(it) }
             .map { it.toItem() }.toMutableList()
 
         val zombieUpgrades = createItem(Material.ZOMBIE_SPAWN_EGG) {
@@ -442,6 +444,11 @@ class AttackState(
     override fun startNextPhase(): Boolean {
         GameOverEvent(timeElapsed).callEvent()
         GameManager.setGameState(RestartState(lobbyStateHandler, lobbyRulesHandler))
+        return true
+    }
+
+    override fun fullKitSelectionMenu(player: Player): Boolean {
+        createKitSelectionMenu { it.team == TeamType.ZOMBIE }.open(player)
         return true
     }
 

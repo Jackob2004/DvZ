@@ -65,6 +65,10 @@ object GameManager {
         return gameState.getPlayerTeam(player)
     }
 
+    fun openKitSelection(player: Player): Boolean {
+        return gameState.fullKitSelectionMenu(player)
+    }
+
     fun setGameState(gameState: GameState) {
         this.gameState.onLeave()
         this.gameState = gameState

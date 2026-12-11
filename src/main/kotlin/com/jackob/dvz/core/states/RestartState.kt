@@ -89,6 +89,8 @@ class RestartState(private val lobbyStateHandler: LobbyStateHandler, private val
         return false
     }
 
+    override fun fullKitSelectionMenu(player: Player): Boolean = false
+
     private fun startCountdown(): BukkitTask {
         check(countdownTask == null) { "You cannot start final countdown twice!" }
 

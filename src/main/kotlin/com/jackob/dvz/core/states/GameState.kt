@@ -18,4 +18,11 @@ sealed interface GameState : Listener, StatisticsProducer {
     fun getPlayerTeam(player: Player) : TeamType?
 
     fun startNextPhase(): Boolean
+
+    /**
+     * Opens kit selection containing all available kits for the curr game phase menu without any restrictions
+     * @return false when there is no menu to open during given game phase
+     */
+    fun fullKitSelectionMenu(player: Player): Boolean
+
 }

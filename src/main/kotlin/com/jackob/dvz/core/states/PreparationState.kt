@@ -163,9 +163,11 @@ class PreparationState(
         player.inventory.addItem(dwarvenCompass.receiveItem())
     }
 
-    private fun createKitSelectionMenu(): PagerMenu {
+    private fun createKitSelectionMenu(
+        predicate: (KitType) -> Boolean = { !it.isHero && it.team == TeamType.DWARF }
+    ): PagerMenu {
         val basicDwarfKits = KitType.entries
-            .filter { !it.isHero && it.team == TeamType.DWARF }
+            .filter { predicate(it) }
             .map { it.toItem() }
 
         return object : PagerMenu(basicDwarfKits, canDeactivate = true, title = "<gray><b>Select kit") {
@@ -221,6 +223,11 @@ class PreparationState(
             )
         )
 
+        return true
+    }
+
+    override fun fullKitSelectionMenu(player: Player): Boolean {
+        createKitSelectionMenu { it.team == TeamType.DWARF }.open(player)
         return true
     }
 
