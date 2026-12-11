@@ -7,6 +7,7 @@ import org.bukkit.*
 import org.bukkit.configuration.file.YamlConfiguration
 import java.io.File
 import java.io.IOException
+import java.util.Collections
 import kotlin.jvm.Throws
 
 private const val MAP_TEMPLATE_SUFFIX = "-template"
@@ -71,20 +72,12 @@ object MapStorage {
 
         val container = WorldGuard.getInstance().platform.regionContainer
 
-        val templateManager = container.get(BukkitAdapter.adapt(templateWorld))
+        val templateRegionManager = container.get(BukkitAdapter.adapt(templateWorld))
             ?: throw MapLoadException(templateName, "WorldGuard RegionManager for template missing.")
-        val gameManager = container.get(BukkitAdapter.adapt(gameMapWorld))
+        val copyRegionManager = container.get(BukkitAdapter.adapt(gameMapWorld))
             ?: throw MapLoadException(gameMapWorld.name, "WorldGuard RegionManager for game map missing.")
 
-        for (templateRegion in templateManager.regions.values) {
-            if (templateRegion.id == "__global__") {
-                val gameGlobal = gameManager.getRegion("__global__")
-                gameGlobal?.flags = templateRegion.flags
-                continue
-            }
-
-            gameManager.addRegion(templateRegion)
-        }
+        copyRegionManager.setRegions(templateRegionManager.regions.values)
     }
 
     @Throws(MapLoadException::class)
