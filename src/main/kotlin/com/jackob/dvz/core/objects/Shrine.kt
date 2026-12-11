@@ -2,6 +2,7 @@ package com.jackob.dvz.core.objects
 
 import com.jackob.dvz.DvZ
 import com.jackob.dvz.core.GameManager
+import com.jackob.dvz.core.events.FallenShrineTickEvent
 import com.jackob.dvz.core.events.PortalCreateEvent
 import com.jackob.dvz.core.events.ShrineDamageEvent
 import com.jackob.dvz.core.events.ShrineFallEvent
@@ -53,6 +54,8 @@ class Shrine(
     private val outerShrine: ProtectedRegion = regionManager.getRegion("outer-shrine-${shrineNumber.plus(1)}")!!
 
     private val zombieBuffer = ArrayList<Player>()
+
+    private val dwarfBuffer = ArrayList<Player>()
 
     init {
         if (currentState == ShrineState.ACTIVE) {
@@ -119,6 +122,23 @@ class Shrine(
         }
     }
 
+    private fun handleFallenState(players: Collection<Player>) {
+        zombieBuffer.clear()
+        dwarfBuffer.clear()
+        for (p in players) {
+            if (!p.isInRegion(outerShrine)) continue
+            if (!KitsManager.hasKit(p)) continue
+
+            if (GameManager.getPlayerTeam(p) == TeamType.DWARF) {
+                dwarfBuffer.add(p)
+            } else {
+                zombieBuffer.add(p)
+            }
+        }
+
+        FallenShrineTickEvent(zombieBuffer, dwarfBuffer).callEvent()
+    }
+
     /**
      * @param players collection of players expected to be on the same word the shrine is
      */
@@ -126,7 +146,7 @@ class Shrine(
         when (currentState) {
             ShrineState.ACTIVE -> handleActiveState(players)
             ShrineState.INACTIVE -> handleInactiveState(players, aiZombies)
-            ShrineState.FALLEN -> Unit
+            ShrineState.FALLEN -> handleFallenState(players)
         }
     }
 

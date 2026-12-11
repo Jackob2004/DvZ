@@ -6,6 +6,7 @@ import com.jackob.dvz.DvZ
 import com.jackob.dvz.core.GameManager
 import com.jackob.dvz.core.equipment.Compass
 import com.jackob.dvz.core.events.DwarfDeathEvent
+import com.jackob.dvz.core.events.FallenShrineTickEvent
 import com.jackob.dvz.core.events.GameOverEvent
 import com.jackob.dvz.core.events.ShrineFallEvent
 import com.jackob.dvz.core.events.ShrineTrespassEvent
@@ -75,6 +76,8 @@ import org.bukkit.event.player.PlayerRespawnEvent
 import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.meta.Damageable
 import org.bukkit.persistence.PersistentDataType
+import org.bukkit.potion.PotionEffect
+import org.bukkit.potion.PotionEffectType
 import org.bukkit.scheduler.BukkitTask
 import java.util.concurrent.CopyOnWriteArraySet
 
@@ -133,6 +136,12 @@ class AttackState(
     private val wavesScheduler = WavesScheduler(dwarfTeam)
 
     private var gameStopTask: BukkitTask? = null
+
+    companion object {
+        private val fallenShrineProtectionBuff = PotionEffect(PotionEffectType.RESISTANCE, 5 * 20, 10)
+        private val fallenShrineStrengthBuff= PotionEffect(PotionEffectType.STRENGTH, 5 * 20, 10)
+        private val fallenShrineDebuff = PotionEffect(PotionEffectType.POISON, 5 * 20, 1)
+    }
 
     private fun runGameStopTask() {
         var timer = 60
@@ -530,6 +539,15 @@ class AttackState(
             sendMessage("<red><i>You entered shrine protected by dwarves gods!!!".mm())
             world.strikeLightningEffect(location)
             health = 0.0
+        }
+    }
+
+    @EventHandler
+    fun onFallenShrineTick(e: FallenShrineTickEvent) {
+        e.dwarvesInside.forEach { it.addPotionEffect(fallenShrineDebuff) }
+        e.zombiesInside.forEach {
+            it.addPotionEffect(fallenShrineProtectionBuff)
+            it.addPotionEffect(fallenShrineStrengthBuff)
         }
     }
 
