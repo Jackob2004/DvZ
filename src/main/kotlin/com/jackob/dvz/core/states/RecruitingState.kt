@@ -96,9 +96,6 @@ class RecruitingState(var gameMap: GameMap, private val lobbyStateHandler: Lobby
     }
 
     override fun onLeave() {
-        with(gameMap) {
-            HotspotManager.removeHotspot(oil, sawmill, goldmine)
-        }
         playersWaiting.forEach {
             it.hideBossBar(gameInfoBar)
             if (it.world != MapStorage.LOBBY_SPAWN!!) {
@@ -117,7 +114,16 @@ class RecruitingState(var gameMap: GameMap, private val lobbyStateHandler: Lobby
     override fun getPlayerTeam(player: Player): TeamType? = null
 
     override fun startNextPhase(): Boolean {
-        return false
+        if (countdownTask != null) return false
+
+        GameManager.setGameState(
+            PreparationState(
+                gameMap, selectedKits, lobbyStateHandler, LobbyRulesHandler(),
+                GameplayMechanicsHandler(), GoldVault(), DarknessManager()
+            )
+        )
+
+        return true
     }
 
     override fun fullKitSelectionMenu(player: Player): Boolean {
