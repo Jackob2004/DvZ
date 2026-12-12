@@ -16,6 +16,7 @@ object ConfigStorage {
     val ARMOR_REPAIR_COST = DvZ.INSTANCE.config.getInt("armor-repair-cost")
     val AI_ZOMBIE_MULTIPLIER = DvZ.INSTANCE.config.getDouble("ai-zombie-multiplier")
     val ZOMBIE_WAVE_INTERVAL = DvZ.INSTANCE.config.getInt("zombie-wave-interval")
+    val SHRINE_BASE_HEALTH = DvZ.INSTANCE.config.getInt("shrine-base-health")
 
     fun registerSkinIfNeeded(plugin: Plugin, saveName: String, fileName: String) {
         val configPath = "disguise-skins-saved.$saveName"

@@ -1,11 +1,11 @@
 package com.jackob.dvz.core.objects
 
+import com.jackob.dvz.storage.ConfigStorage
 import com.jackob.dvz.util.TimeUnit
 import com.jackob.dvz.util.mm
 import com.jackob.dvz.util.sync
 import com.sk89q.worldguard.protection.managers.RegionManager
 import net.kyori.adventure.bossbar.BossBar
-import org.bukkit.entity.Entity
 import org.bukkit.entity.LivingEntity
 import org.bukkit.entity.Player
 import org.bukkit.scheduler.BukkitTask
@@ -18,7 +18,7 @@ class ShrineManager(
 ) {
 
     private val shrines: Array<Shrine> = Array(numberOfShrines) { idx ->
-        Shrine(100, 400, 1 + idx, numberOfShrines + idx, idx, regions)
+        Shrine(100, ConfigStorage.SHRINE_BASE_HEALTH, 1 + idx, numberOfShrines + idx, idx, regions)
     }
 
     @Volatile

@@ -11,3 +11,4 @@ armor-repair-cost: 3
 gold-collect-baseline: 3
 ai-zombie-multiplier: 1.5
 zombie-wave-interval: 180 # seconds
+shrine-base-health: 300
