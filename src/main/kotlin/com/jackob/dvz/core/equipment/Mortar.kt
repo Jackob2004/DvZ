@@ -8,6 +8,8 @@ import org.bukkit.Location
 import org.bukkit.Material
 import org.bukkit.Sound
 import org.bukkit.Tag
+import org.bukkit.block.Block
+import org.bukkit.block.BlockType
 import org.bukkit.enchantments.Enchantment
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
@@ -30,13 +32,16 @@ class Mortar : CustomItem(), Listener {
 
     override val type: CustomItemType = CustomItemType.MORTAR
 
+    private fun isWallBlock(blockType: Material): Boolean {
+        return Tag.STONE_BRICKS.isTagged(blockType) || blockType == Material.COBBLESTONE || blockType == Material.STONE
+    }
+
     @Suppress("UnstableApiUsage")
     private fun strengthenWalls(player: Player, clickedBlockLocation: Location) {
         val blocksAround = clickedBlockLocation.getSphere(3, false)
             .map { it.block }
             .filter { block ->
-                val blockType = block.type
-                Tag.STONE_BRICKS.isTagged(blockType) || blockType == Material.COBBLESTONE || blockType == Material.STONE
+                isWallBlock(block.type)
             }
         val pluginManager = Bukkit.getPluginManager()
 
@@ -57,6 +62,7 @@ class Mortar : CustomItem(), Listener {
         val block = event.clickedBlock ?: return
         val item = event.rightClickItem ?: return
         if (!isCustomItem(item)) return
+        if (!isWallBlock(block.type)) return
 
         val player = event.player
         player.removeItem(item, 1)

@@ -50,10 +50,14 @@ class SuperMortar : CustomItem(), Listener {
         }
     }
 
+    private fun isStrongerBlock(blockType: Material): Boolean {
+        return blockType == Material.PURPUR_BLOCK
+    }
+
     private fun enhanceStrongerBlocks(player: Player, clickedBlockLocation: Location) {
         val strengthenBlocksAround = clickedBlockLocation.getSphere(3, false)
             .map { it.block }
-            .filter { block -> block.type == Material.PURPUR_BLOCK }
+            .filter { isStrongerBlock(it.type) }
 
         for (block in strengthenBlocksAround) {
             block.type = Material.POLISHED_BLACKSTONE_BRICKS
@@ -67,6 +71,7 @@ class SuperMortar : CustomItem(), Listener {
         val block = event.clickedBlock ?: return
         val item = event.rightClickItem ?: return
         if (!isCustomItem(item)) return
+        if (!isStrongerBlock(block.type)) return
 
         val player = event.player
         player.removeItem(item, 1)
