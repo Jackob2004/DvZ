@@ -3,6 +3,7 @@ package com.jackob.dvz.core.handlers
 import com.jackob.dvz.DvZ
 import com.jackob.dvz.core.GameManager
 import com.jackob.dvz.core.HotspotManager
+import com.jackob.dvz.core.PlayerSettingsManager
 import com.jackob.dvz.core.statistics.APIClient.CallResult
 import com.jackob.dvz.core.statistics.LeaderboardRow
 import com.jackob.dvz.core.statistics.PlayerStatistics
@@ -33,6 +34,7 @@ import java.util.*
 
 private const val KIT_SELECTOR_ID = "dvz-kit_selector"
 private const val PLAYER_STATS_ID = "dvz-player_stats"
+private const val PLAYER_SETTINGS_ID = "dvz-player_settings"
 
 /**
  * Responsible for functional side of the lobby.
@@ -58,6 +60,13 @@ class LobbyStateHandler : CoreHandler {
                 <gray>Use it to see your stats
             """
             persistentDataContainer.set(LOBBY_TOOL_KEY, PersistentDataType.STRING, PLAYER_STATS_ID)
+        },
+        createItem(Material.EXPOSED_COPPER_CHEST) {
+            name = "<dark_gray><b>Player settings"
+            description = """
+                <gray>Use it to change your game settings
+            """
+            persistentDataContainer.set(LOBBY_TOOL_KEY, PersistentDataType.STRING, PLAYER_SETTINGS_ID)
         }
     )
 
@@ -149,6 +158,7 @@ class LobbyStateHandler : CoreHandler {
         when (itemId) {
             KIT_SELECTOR_ID -> onKitSelectorOpen(player)
             PLAYER_STATS_ID -> showStatsMenu(player)
+            PLAYER_SETTINGS_ID -> PlayerSettingsManager.openSettingsMenu(player)
             else -> Unit
         }
     }

@@ -4,6 +4,7 @@ import com.destroystokyo.paper.MaterialTags
 import com.destroystokyo.paper.event.player.PlayerPostRespawnEvent
 import com.jackob.dvz.DvZ
 import com.jackob.dvz.core.GameManager
+import com.jackob.dvz.core.PlayerSettingsManager
 import com.jackob.dvz.core.equipment.Compass
 import com.jackob.dvz.core.events.DwarfDeathEvent
 import com.jackob.dvz.core.events.FallenShrineTickEvent
@@ -194,7 +195,7 @@ class AttackState(
         counterTask = startCounter()
         Plague(
             onlinePlayers.filter { dwarfTeam.hasMember(it) }.map { it.uniqueId },
-            emptyList(), // todo: import from settings
+            PlayerSettingsManager.getPlagueVolunteers(),
             ::convertDwarf
         )
         shrineManager.startShrineTicking()

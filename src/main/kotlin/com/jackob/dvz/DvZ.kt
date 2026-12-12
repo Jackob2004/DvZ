@@ -10,7 +10,9 @@ import com.jackob.dvz.command.SetupMapCommand
 import com.jackob.dvz.command.ShowPlayerStatsCommand
 import com.jackob.dvz.command.TestCommand
 import com.jackob.dvz.command.PhaseSkipCommand
+import com.jackob.dvz.command.SettingsCommand
 import com.jackob.dvz.core.GameManager
+import com.jackob.dvz.core.PlayerSettingsManager
 import com.jackob.dvz.core.equipment.EquipmentRegister
 import com.jackob.dvz.kits.KitConfigsCache
 import com.jackob.dvz.storage.ConfigStorage
@@ -38,6 +40,7 @@ class DvZ : JavaPlugin() {
         MapStorage.cleanMapCopies()
 
         ConfigStorage
+        PlayerSettingsManager
         GameManager
         KitDisplaysStorage
         KitConfigsCache
@@ -49,6 +52,7 @@ class DvZ : JavaPlugin() {
         registerCommand("dvz-map-set", MapSetCommand())
         registerCommand("dvz-skip-phase", PhaseSkipCommand())
         registerCommand("dvz-kit-select", KitSelectionCommand())
+        registerCommand("settings", SettingsCommand())
         registerCommand("stats", ShowPlayerStatsCommand())
         registerCommand("dvz-test", TestCommand())
 
