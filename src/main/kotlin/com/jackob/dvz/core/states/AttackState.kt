@@ -106,11 +106,11 @@ class AttackState(
     private val gameStatusSidebar =
         Sidebar.create("<shadow:#000000:0.5><b><gradient:#260002:#5c0005:#9e0006>DWARVES VS ZOMBIES</gradient></b>") {
             line(6)
-            line(5, " <gold><b>⛁</b> <gradient:#fde047:#eab308>Gold:</gradient>", " <white>0")
-            line(4, " <green><b>🪓</b> <gradient:#ABE2C6:#0DD97D>Dwarves:</gradient>", " <white>0")
-            line(3, " <dark_green><b>☣</b> <gradient:#365314:#84cc16>Zombies:</gradient>", " <white>0")
-            line(2, " <red><b>⚔</b> <gradient:#7f1d1d:#ef4444>Killed monsters:</gradient>", " <white>0")
-            line(1, " <light_purple><b>⌚</b> <gradient:#d8b4fe:#a855f7>Time:</gradient>", " <white>0")
+            line(5, " <#f59e0b><b>⛁</b> <#fde047>Gold:", " <white>0")
+            line(4, " <#10b981><b>🪓</b> <#6ee7b7>Dwarves:", " <white>0")
+            line(3, " <#84cc16><b>☣</b> <#bef264>Zombies:", " <white>0")
+            line(2, " <#dc2626><b>⚔</b> <#f87171>Killed monsters:", " <white>0")
+            line(1, " <#9333ea><b>⌚</b> <#d8b4fe>Time:", " <white>0")
             line(0, "<gray>  ────────────────")
         }
 

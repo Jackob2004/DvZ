@@ -60,9 +60,9 @@ class PreparationState(
     private val gameStatusSidebar =
         Sidebar.create("<shadow:#000000:0.5><b><gradient:#1b4332:#2d6a4f:#74c69d>DWARVES VS ZOMBIES</gradient></b>") {
             line(4)
-            line(3, " <gold><b>⛁</b> <gradient:#fde047:#eab308>Gold:</gradient>", " <white>0")
-            line(2, " <green><b>🪓</b> <gradient:#ABE2C6:#0DD97D>Dwarves:</gradient>", " <white>0")
-            line(1, " <light_purple><b>⌚</b> <gradient:#d8b4fe:#a855f7>Time:</gradient>", " <white>0")
+            line(3, " <#f59e0b><b>⛁</b> <#fde047>Gold:", " <white>0")
+            line(2, " <#10b981><b>🪓</b> <#6ee7b7>Dwarves:", " <white>0")
+            line(1, " <#9333ea><b>⌚</b> <#d8b4fe>Time:", " <white>0")
             line(0, "<gray>  ────────────────")
         }
 
