@@ -2,6 +2,7 @@ package com.jackob.dvz
 
 import com.github.retrooper.packetevents.PacketEvents
 import com.jackob.dvz.command.DeleteMapCommand
+import com.jackob.dvz.command.GetItemCommand
 import com.jackob.dvz.command.KitSelectionCommand
 import com.jackob.dvz.command.MapRerollCommand
 import com.jackob.dvz.command.MapSetCommand
@@ -52,6 +53,7 @@ class DvZ : JavaPlugin() {
         registerCommand("dvz-map-set", MapSetCommand())
         registerCommand("dvz-skip-phase", PhaseSkipCommand())
         registerCommand("dvz-kit-select", KitSelectionCommand())
+        registerCommand("dvz-get-item", GetItemCommand())
         registerCommand("settings", SettingsCommand())
         registerCommand("stats", ShowPlayerStatsCommand())
         registerCommand("dvz-test", TestCommand())

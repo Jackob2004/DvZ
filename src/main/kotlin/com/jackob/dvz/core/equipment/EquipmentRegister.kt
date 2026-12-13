@@ -35,6 +35,10 @@ object EquipmentRegister {
         return itemMap[type]?.receiveItem()
     }
 
+    fun genericItems(): List<CustomItemType> {
+        return CustomItemType.entries.filter { it.isGeneric }
+    }
+
     fun initRegister() {
         for (item in items) {
             if (item is Listener) {
