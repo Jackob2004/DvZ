@@ -16,6 +16,7 @@ import com.jackob.dvz.util.removeItem
 import com.sk89q.worldguard.protection.managers.RegionManager
 import com.sk89q.worldguard.protection.regions.ProtectedRegion
 import org.bukkit.Bukkit
+import org.bukkit.Location
 import org.bukkit.Material
 import org.bukkit.entity.LivingEntity
 import org.bukkit.entity.Player
@@ -32,6 +33,7 @@ class Shrine(
     private val regenRate: Int,
     private val damageRate: Int,
     private val shrineNumber: Int,
+    private val shrineLoc: Location,
     regionManager: RegionManager
 ) : Listener {
 
@@ -74,7 +76,7 @@ class Shrine(
         if (currentHealth == 0) {
             currentState = ShrineState.FALLEN
             HandlerList.unregisterAll(this)
-            Bukkit.getPluginManager().callEvent(ShrineFallEvent(shrineNumber))
+            Bukkit.getPluginManager().callEvent(ShrineFallEvent(shrineNumber, shrineLoc))
         }
     }
 

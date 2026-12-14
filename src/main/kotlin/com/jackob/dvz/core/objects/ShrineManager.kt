@@ -6,6 +6,7 @@ import com.jackob.dvz.util.mm
 import com.jackob.dvz.util.sync
 import com.sk89q.worldguard.protection.managers.RegionManager
 import net.kyori.adventure.bossbar.BossBar
+import org.bukkit.Location
 import org.bukkit.entity.LivingEntity
 import org.bukkit.entity.Player
 import org.bukkit.scheduler.BukkitTask
@@ -14,11 +15,20 @@ class ShrineManager(
     private val numberOfShrines: Int,
     private val onlinePlayers: Collection<Player>,
     private val aiZombies: Collection<LivingEntity>,
+    shrineLocations: List<Location>,
     regions: RegionManager
 ) {
 
     private val shrines: Array<Shrine> = Array(numberOfShrines) { idx ->
-        Shrine(100, ConfigStorage.SHRINE_BASE_HEALTH, 1 + idx, numberOfShrines + idx, idx, regions)
+        Shrine(
+            100,
+            ConfigStorage.SHRINE_BASE_HEALTH,
+            1 + idx,
+            numberOfShrines + idx,
+            idx,
+            shrineLocations[idx].clone(),
+            regions
+        )
     }
 
     @Volatile

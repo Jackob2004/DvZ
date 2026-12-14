@@ -17,12 +17,14 @@ object GameManager {
 
     private val levelManager: PlayerLevelManager = PlayerLevelManager()
     val statistics: StatisticsManager = StatisticsManager(levelManager)
+    private val visualsHandler: VisualsHandler = VisualsHandler()
 
     init {
         gameState = RecruitingState(pickRandomMap(), LobbyStateHandler())
         gameState.onEnter()
         HotspotManager.addHotspot(MapStorage.LOBBY_SPAWN!!)
         statistics.startSendingGameInfo { gameState}
+        visualsHandler.register()
     }
 
     private fun pickRandomMap(): GameMap {

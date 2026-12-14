@@ -122,7 +122,13 @@ class AttackState(
     private val zombieScheduler = AIZombieScheduler(onlinePlayers, regionManager)
 
     private val shrineManager =
-        ShrineManager(gameMap.shrines.size, onlinePlayers, zombieScheduler.getZombieCollection(), regionManager)
+        ShrineManager(
+            gameMap.shrines.size,
+            onlinePlayers,
+            zombieScheduler.getZombieCollection(),
+            gameMap.shrines,
+            regionManager
+        )
 
     private var currentZombieSpawn = gameMap.zombieSpawn
 
