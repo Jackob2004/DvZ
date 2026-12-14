@@ -21,7 +21,7 @@ class GetItemCommand : BasicCommand {
         }
     }
 
-    override fun permission(): String? {
+    override fun permission(): String {
         return "dvz.item-get"
     }
 

@@ -25,6 +25,7 @@ import com.jackob.dvz.core.objects.ShrineManager
 import com.jackob.dvz.core.objects.Team
 import com.jackob.dvz.core.objects.TemporalShiftTask
 import com.jackob.dvz.core.objects.WavesScheduler
+import com.jackob.dvz.core.objects.ZombieArea
 import com.jackob.dvz.core.statistics.GameInfo
 import com.jackob.dvz.kits.Disguisable
 import com.jackob.dvz.kits.KitType
@@ -52,8 +53,6 @@ import com.jackob.dvz.util.resetAll
 import com.jackob.dvz.util.sync
 import com.jackob.dvz.util.updateItem
 import com.jackob.dvz.util.withPrefix
-import com.sk89q.worldedit.bukkit.BukkitAdapter
-import com.sk89q.worldguard.WorldGuard
 import com.sk89q.worldguard.protection.managers.RegionManager
 import org.bukkit.Bukkit
 import org.bukkit.GameMode
@@ -90,11 +89,10 @@ class AttackState(
     private val goldVault: GoldVault,
     private val darknessManager: DarknessManager,
     private val dwarvenCompass: Compass,
-    private val dwarfTeam: Team
+    private val dwarfTeam: Team,
+    private val zombieArea: ZombieArea,
+    regionManager: RegionManager,
 ) : GameState {
-
-    private val regionManager: RegionManager =
-        WorldGuard.getInstance().platform.regionContainer.get(BukkitAdapter.adapt(gameMap.zombieSpawn.world))!!
 
     private val zombieTeam = Team(TeamType.ZOMBIE)
 
@@ -189,6 +187,7 @@ class AttackState(
         rampageManager.register()
         manaManager.register()
         wavesScheduler.startScheduler()
+        zombieArea.register(onlinePlayers)
 
         // start plague
         Bukkit.broadcast("<gray>Attack phase has started, <dark_red>zombies have been released!!!".withPrefix().mm())
@@ -217,6 +216,7 @@ class AttackState(
         rampageManager.unregister()
         manaManager.unregister()
         wavesScheduler.stopScheduler()
+        zombieArea.unregister()
 
         darknessManager.unregister(true)
         temporalShiftTask.stopTask()

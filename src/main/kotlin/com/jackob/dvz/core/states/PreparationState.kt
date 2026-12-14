@@ -9,6 +9,7 @@ import com.jackob.dvz.core.handlers.LobbyStateHandler
 import com.jackob.dvz.core.objects.DarknessManager
 import com.jackob.dvz.core.objects.GoldVault
 import com.jackob.dvz.core.objects.Team
+import com.jackob.dvz.core.objects.ZombieArea
 import com.jackob.dvz.core.statistics.GameInfo
 import com.jackob.dvz.kits.Disguisable
 import com.jackob.dvz.kits.KitType
@@ -26,6 +27,9 @@ import com.jackob.dvz.util.resetAll
 import com.jackob.dvz.util.sync
 import com.jackob.dvz.util.toPlayer
 import com.jackob.dvz.util.withPrefix
+import com.sk89q.worldedit.bukkit.BukkitAdapter
+import com.sk89q.worldguard.WorldGuard
+import com.sk89q.worldguard.protection.managers.RegionManager
 import org.bukkit.Bukkit
 import org.bukkit.Material
 import org.bukkit.Sound
@@ -73,6 +77,11 @@ class PreparationState(
     @Volatile
     private var countdownTimer: Int = ConfigStorage.PREPARATION_COUNTDOWN
 
+    private val regionManager: RegionManager =
+        WorldGuard.getInstance().platform.regionContainer.get(BukkitAdapter.adapt(gameMap.zombieSpawn.world))!!
+
+    private val zombieArea = ZombieArea(regionManager)
+
     private fun startCountdown(): BukkitTask {
         return async(period = TimeUnit.SECONDS(1)) {
             with(gameStatusSidebar) {
@@ -110,6 +119,7 @@ class PreparationState(
         lobbyRulesHandler.registerHandler(DvZ.INSTANCE)
         gameplayHandler.registerHandler(DvZ.INSTANCE)
         dwarvenCompass.registerCompass()
+        zombieArea.register(onlinePlayers)
 
         for ((uuid, kitType) in selectedKits) {
             uuid.toPlayer()?.let { player ->
@@ -139,6 +149,7 @@ class PreparationState(
         darknessManager.unregister()
         onlinePlayers.clear()
         dwarvenCompass.unregisterCompass()
+        zombieArea.unregister()
 
         super.onLeave()
     }
@@ -219,7 +230,9 @@ class PreparationState(
                 goldVault,
                 darknessManager,
                 dwarvenCompass,
-                dwarfTeam
+                dwarfTeam,
+                zombieArea,
+                regionManager
             )
         )
 
