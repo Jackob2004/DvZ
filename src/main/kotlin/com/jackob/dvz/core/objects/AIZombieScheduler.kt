@@ -58,7 +58,6 @@ class AIZombieScheduler(private val onlinePlayers: Collection<Player>, regions: 
 
         private const val BASE_OPERATIONS = 2
         private val MULTIPLIER = ConfigStorage.AI_ZOMBIE_MULTIPLIER
-        private val potionEffect = PotionEffect(PotionEffectType.WEAKNESS, Int.MAX_VALUE, 1, false, false)
     }
 
     private fun spawningOperationsCap(): Int =
@@ -73,18 +72,18 @@ class AIZombieScheduler(private val onlinePlayers: Collection<Player>, regions: 
 
         val zombie = loc.world.spawn(loc, Vindicator::class.java) {
             it.apply {
-                val healthVal = 40.0
+                val healthVal = ConfigStorage.AI_ZOMBIE_HEALTH
 
-                getAttribute(Attribute.MOVEMENT_SPEED)?.baseValue = 0.40
+                getAttribute(Attribute.MOVEMENT_SPEED)?.baseValue = ConfigStorage.AI_ZOMBIE_SPEED
                 getAttribute(Attribute.KNOCKBACK_RESISTANCE)?.baseValue = 0.35
                 getAttribute(Attribute.MAX_HEALTH)?.baseValue = healthVal
+                getAttribute(Attribute.ATTACK_DAMAGE)?.baseValue = ConfigStorage.AI_ZOMBIE_DAMAGE
                 getAttribute(Attribute.FOLLOW_RANGE)?.baseValue = 25.0
 
                 health = healthVal
                 isPatrolLeader = false
                 equipment.helmet = null
                 canPickupItems = false
-                addPotionEffect(potionEffect)
             }
         }
 

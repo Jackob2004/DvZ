@@ -15,6 +15,9 @@ object ConfigStorage {
     val GOLD_COLLECT_BASELINE = DvZ.INSTANCE.config.getInt("gold-collect-baseline")
     val ARMOR_REPAIR_COST = DvZ.INSTANCE.config.getInt("armor-repair-cost")
     val AI_ZOMBIE_MULTIPLIER = DvZ.INSTANCE.config.getDouble("ai-zombie-multiplier")
+    val AI_ZOMBIE_HEALTH = DvZ.INSTANCE.config.getDouble("ai-zombie-health")
+    val AI_ZOMBIE_DAMAGE = DvZ.INSTANCE.config.getDouble("ai-zombie-damage")
+    val AI_ZOMBIE_SPEED = DvZ.INSTANCE.config.getDouble("ai-zombie-speed")
     val ZOMBIE_WAVE_INTERVAL = DvZ.INSTANCE.config.getInt("zombie-wave-interval")
     val SHRINE_BASE_HEALTH = DvZ.INSTANCE.config.getInt("shrine-base-health")
 

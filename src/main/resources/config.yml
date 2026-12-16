@@ -9,6 +9,9 @@ players-per-hero: 10
 hero-select-time: 5 # seconds
 armor-repair-cost: 3
 gold-collect-baseline: 3
-ai-zombie-multiplier: 1.5
+ai-zombie-multiplier: 1.5 # used to calculate spawning operations cap
+ai-zombie-health: 40 # attribute base value
+ai-zombie-damage: 4 # attribute base value
+ai-zombie-speed: 0.40 # attribute
 zombie-wave-interval: 180 # seconds
 shrine-base-health: 300
