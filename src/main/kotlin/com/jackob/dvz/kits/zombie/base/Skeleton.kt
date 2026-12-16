@@ -54,13 +54,13 @@ class Skeleton(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(int
     override val aiZombieEnabled: Boolean = !SkeletonListener.upgrades.hasUpgrade(owner.toPlayer()!!, SkeletonUpgrade.CLOAK_I)
 
     override fun onActivate() {
-        super.onActivate()
         val player = ownerId.toPlayer()!!
         startDisguise(player)
 
         val upgrades = SkeletonListener.upgrades
         upgrades.addPlayer(player)
         upgrades.applyModifiers(player)
+        super.onActivate()
     }
 
     override fun onDeactivate() {
@@ -75,7 +75,7 @@ class Skeleton(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(int
     object SkeletonListener : Listener {
         private const val CLOAK_COOLDOWN = 20
 
-        private const val ABRUPT_COOLDOWN = 15
+        private const val ABRUPT_COOLDOWN = 10
 
         private val cloakCooldowns = CooldownUtil(CLOAK_COOLDOWN * 1000L)
 
@@ -314,7 +314,7 @@ class Skeleton(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(int
 
                         targetsMap[skeletonId] = Pair(dwarfId, streak)
                         if (streak != 0) {
-                            dwarfVictim.damage(4.0 * streak, skeletonPlayer)
+                            dwarfVictim.damage(6.0 * streak, skeletonPlayer)
                             for (i in 1..streak) {
                                 skeletonPlayer.playSound(skeletonPlayer.location, Sound.ENTITY_SKELETON_AMBIENT, 1f, 1f)
                             }

@@ -60,7 +60,6 @@ class Creeper(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inte
     }
 
     override fun onActivate() {
-        super.onActivate()
         val player = ownerId.toPlayer()!!
         startDisguise(player)
 
@@ -68,6 +67,7 @@ class Creeper(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inte
         upgrades.addPlayer(player)
         upgrades.applyModifiers(player)
 
+        super.onActivate()
         val upgrade = CreeperUpgrades.WALL_CRUSHER_I
         if (upgrades.hasUpgrade(player, upgrade)) {
             upgrades.applyAbility(player, upgrade, 0)

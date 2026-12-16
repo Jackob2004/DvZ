@@ -59,13 +59,14 @@ class Zombie(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
     }
 
     override fun onActivate() {
-        super.onActivate()
         val player = ownerId.toPlayer()!!
         startDisguise(player)
 
         val upgrades = ZombieListener.upgrades
         upgrades.addPlayer(player)
         upgrades.applyModifiers(player)
+
+        super.onActivate()
 
         val graveUpgrade = ZombieUpgrade.GRAVEYARD_I
         val cryUpgrade = ZombieUpgrade.DESPERATE_CRY_I
@@ -395,6 +396,7 @@ class Zombie(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
                         val loc = rebirthMap.remove(playerId).unpackToLocation(zombiePlayer.world)
 
                         zombiePlayer.teleport(loc)
+                        zombiePlayer.addPotionEffect(PotionEffect(PotionEffectType.RESISTANCE, 4 * 30, 10, false, false))
                         zombiePlayer.removeItem(rebirthItem, 1)
                         Bukkit.getEntity(rebirthVisualMap.remove(playerId))?.remove()
                     }
