@@ -234,6 +234,7 @@ class Shaman(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
 
     private fun pushEnemies(shamanPlayer: Player) {
         if (totem == null) return
+        if (!totem!!.isOnGround) return
 
         shamanPlayer.withMana(manaBank, PUSH_ENEMIES_COST) {
             val totemLoc = totem!!.location.add(0.0, 0.8, 0.0)
@@ -263,6 +264,7 @@ class Shaman(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(inter
 
     private fun pullEnemies(shamanPlayer: Player) {
         if (totem == null) return
+        if (!totem!!.isOnGround) return
 
         shamanPlayer.withMana(manaBank, PULL_ENEMIES_COST) {
             val totemLoc = totem!!.location.add(0.0, 0.1, 0.0)

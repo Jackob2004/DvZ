@@ -100,7 +100,7 @@ class Skeleton(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(int
 
                     action { skeletonPlayer, _, duration ->
                         skeletonPlayer.withCooldown(cloakCooldowns) {
-                            addPotionEffect(PotionEffect(PotionEffectType.INVISIBILITY, duration * 20, 0))
+                            addPotionEffect(PotionEffect(PotionEffectType.INVISIBILITY, duration * 20, 0, false, false))
                             playSound(location, Sound.ENTITY_WANDERING_TRADER_DISAPPEARED, 1f, 1f)
                         }
                     }
