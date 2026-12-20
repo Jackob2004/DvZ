@@ -39,11 +39,14 @@ class Plague(allDwarves: List<UUID>, volunteers: List<UUID>, private val plagueR
             val applicableDwarves =
                 allDwarves.filter { !KitsManager.isHero(it.toPlayer()!!) }.shuffled().toMutableList()
 
-            while (victims.size != victimsCount) {
-                victims.add(applicableDwarves.removeLast())
+            if (applicableDwarves.isNotEmpty()) {
+                while (victims.size != victimsCount) {
+                    victims.add(applicableDwarves.removeLast())
+                }
+
+                startPlague()
             }
 
-            startPlague()
         }
     }
 
