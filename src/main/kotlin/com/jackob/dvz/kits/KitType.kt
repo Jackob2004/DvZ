@@ -5,6 +5,7 @@ import com.jackob.dvz.kits.dwarf.base.Archer
 import com.jackob.dvz.kits.dwarf.base.Builder
 import com.jackob.dvz.kits.dwarf.base.Warrior
 import com.jackob.dvz.kits.dwarf.hero.Elf
+import com.jackob.dvz.kits.dwarf.hero.Scout
 import com.jackob.dvz.kits.dwarf.hero.Shaman
 import com.jackob.dvz.kits.dwarf.hero.Wizard
 import com.jackob.dvz.kits.zombie.base.Zombie
@@ -38,6 +39,7 @@ enum class KitType(
     ELF(Elf::class.java, TeamType.DWARF, true, KitDisplaysStorage.getKitDisplayData("elf")),
     SHAMAN(Shaman::class.java, TeamType.DWARF, true, KitDisplaysStorage.getKitDisplayData("shaman")),
     WIZARD(Wizard::class.java, TeamType.DWARF, true, KitDisplaysStorage.getKitDisplayData("wizard")),
+    SCOUT(Scout::class.java, TeamType.DWARF, true, KitDisplaysStorage.getKitDisplayData("scout")),
     ZOMBIE(Zombie::class.java, TeamType.ZOMBIE, false, KitDisplaysStorage.getKitDisplayData("zombie")),
     SUPER_CREEPER(SuperCreeper::class.java, TeamType.ZOMBIE, true, KitDisplaysStorage.getKitDisplayData("super_creeper"), 0.3f),
     ENDERMAN(Enderman::class.java, TeamType.ZOMBIE, true, KitDisplaysStorage.getKitDisplayData("enderman"), 0.0f),

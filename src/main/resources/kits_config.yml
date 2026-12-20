@@ -351,6 +351,71 @@ kits:
     kitAttributes:
       rampage: 0
 
+  scout:
+    activateMessage:
+      message: "<b><gray>Member of the scout regiment has arrived"
+      broadcast: true
+
+    items:
+      - material: "CHAINMAIL_HELMET"
+        name: "<b><gray>Scout's Helmet"
+        lore:
+          - ""
+          - "Found in supply base"
+        enchantments:
+          protection: 3
+          unbreaking: 3
+        trimMaterial: "emerald"
+        trimPattern: "wayfinder"
+
+      - material: "CHAINMAIL_CHESTPLATE"
+        name: "<b><gray>Scout's Plate"
+        lore:
+          - ""
+          - "Found in supply base"
+        enchantments:
+          protection: 3
+          unbreaking: 3
+        trimMaterial: "emerald"
+        trimPattern: "wayfinder"
+
+      - material: "CHAINMAIL_LEGGINGS"
+        name: "<b><gray>Scout's leggings"
+        lore:
+          - ""
+          - "Found in supply base"
+        enchantments:
+          protection: 3
+          unbreaking: 3
+        trimMaterial: "emerald"
+        trimPattern: "wayfinder"
+
+      - material: "CHAINMAIL_BOOTS"
+        name: "<b><gray>Scout's Boots"
+        lore:
+          - ""
+          - "Found in supply base"
+        enchantments:
+          protection: 3
+          unbreaking: 3
+        trimMaterial: "emerald"
+        trimPattern: "wayfinder"
+
+    customItems:
+      - id: WIGGLY_WRENCH
+        amount: 3
+      - id: RADIANCE_SHROOM
+        amount: 3
+
+    attributes:
+      - type: "MAX_HEALTH"
+        amount: 20.0
+      - type: "FALL_DAMAGE_MULTIPLIER"
+        amount: -1.0
+
+    kitAttributes:
+      rampage: 1
+
   zombie:
     activateMessage:
       message: "<green>You arrived to battle as a zombie"

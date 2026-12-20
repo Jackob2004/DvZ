@@ -35,6 +35,11 @@ wizard:
     - <gray>He cannot be affected by Rampage, nor can he deal direct damage.
     - <gray>He is very versatile as his spells let him travel across the map, heal or damage enemies.
     - <gray>Lack of armor makes him ironically even more powerful.
+scout:
+  icon: IRON_CHAIN
+  name: <gray>Scout
+  description:
+    - <gray>The Scout is a mobile kit capable of traveling around the map by launching magic chain.
 zombie:
   icon: ZOMBIE_HEAD
   name: <dark_green>Zombie
