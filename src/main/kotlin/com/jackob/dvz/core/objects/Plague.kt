@@ -33,21 +33,26 @@ class Plague(allDwarves: List<UUID>, volunteers: List<UUID>, private val plagueR
     private val victims: MutableSet<UUID> = HashSet(victimsCount)
 
     init {
-        if (victimsCount >= 1) {
-            victims.addAll(volunteers)
-
-            val applicableDwarves =
-                allDwarves.filter { !KitsManager.isHero(it.toPlayer()!!) }.shuffled().toMutableList()
-
-            if (applicableDwarves.isNotEmpty()) {
-                while (victims.size != victimsCount) {
-                    victims.add(applicableDwarves.removeLast())
-                }
-
-                startPlague()
-            }
-
+        for (p in volunteers) {
+            if (victims.size == victimsCount) break
+            victims.add(p)
         }
+
+        val applicableDwarves =
+            allDwarves
+                .mapNotNull { it.toPlayer() }
+                .filter { !KitsManager.isHero(it) }
+                .shuffled()
+                .toMutableList()
+
+        while (victims.size != victimsCount && applicableDwarves.isNotEmpty()) {
+            victims.add(applicableDwarves.removeLast().uniqueId)
+        }
+
+        if (victims.isNotEmpty()) {
+            startPlague()
+        }
+
     }
 
     private fun startPlague() {
