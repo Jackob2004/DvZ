@@ -118,6 +118,12 @@ class Scout(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(intern
         launchAtBlock(location, dir, hitLoc, player)
     }
 
+    private fun hasClearPath(startLoc: Location, direction: Vector, distance: Double): Boolean {
+        val world = startLoc.world
+
+        return world.rayTraceBlocks(startLoc, direction, distance, FluidCollisionMode.NEVER, true)?.hitBlock == null
+    }
+
     private fun cancelChainLaunch(player: Player) {
         if (chainTask == null) return
 
@@ -153,7 +159,12 @@ class Scout(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(intern
                     currDir = hitLoc.toVector().subtract(currLoc.toVector()).normalize()
                     maxTime = hitLoc.distance(currLoc)
 
-                    if (hitTarget) {
+                    if (hitTarget && !hasClearPath(currLoc, currDir, maxTime - maxTime / 3)) {
+                        playSound(startLoc, Sound.BLOCK_ANVIL_LAND, 1.0f, 1.0f)
+                        cancelChainLaunch(this@withMana)
+
+                        return@sync
+                    } else if (hitTarget) {
                         pullVector = currDir.clone().multiply(travelSpeed)
                         removePotionEffect(PotionEffectType.SLOWNESS)
                     }
