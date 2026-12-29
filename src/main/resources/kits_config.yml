@@ -618,3 +618,29 @@ kits:
 
     kitAttributes:
       rampageImmune: false
+
+  dragon:
+    activateMessage:
+      message: "<dark_red>Dragon Rider has arrived!"
+      broadcast: true
+
+    attributes:
+      - type: "FALL_DAMAGE_MULTIPLIER"
+        amount: -1.0
+
+    potions:
+      - type: "ABSORPTION"
+        durationSeconds: 1000000
+        amplifier: 19
+      - type: "SPEED"
+        durationSeconds: 1000000
+        amplifier: 1
+      - type: "RESISTANCE"
+        durationSeconds: 1000000
+        amplifier: 2
+      - type: "FIRE_RESISTANCE"
+        durationSeconds: 1000000
+        amplifier: 10
+
+    kitAttributes:
+      rampageImmune: false

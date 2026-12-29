@@ -64,6 +64,7 @@ class DvZ : JavaPlugin() {
         ConfigStorage.registerSkinIfNeeded(this, "shaman", "shaman.png")
         ConfigStorage.registerSkinIfNeeded(this, "wizard", "wizard.png")
         ConfigStorage.registerSkinIfNeeded(this, "scout", "scout.png")
+        ConfigStorage.registerSkinIfNeeded(this, "dragon", "dragon.png")
         logger.info("DvZ is enabled!")
     }
 

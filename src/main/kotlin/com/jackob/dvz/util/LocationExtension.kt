@@ -122,3 +122,10 @@ fun Location.playWaveEffect(range: Int, effect: ParticleBuilder, direction: Wave
         }
     }
 }
+
+fun Location.bezier(t: Double, p0: Location, p1: Location, p2: Location) {
+    val u = 1.0 - t
+    x = (u * u * p0.x) + (2 * u * t * p1.x) + (t * t * p2.x)
+    y = (u * u * p0.y) + (2 * u * t * p1.y) + (t * t * p2.y)
+    z = (u * u * p0.z) + (2 * u * t * p1.z) + (t * t * p2.z)
+}

@@ -305,14 +305,7 @@ class Scout(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(intern
         val location = Location(p0.world, 0.0, 0.0, 0.0)
 
         while (t <= 1.0) {
-            val u = 1.0 - t
-            val x = (u * u * p0.x) + (2 * u * t * p1.x) + (t * t * p2.x)
-            val y = (u * u * p0.y) + (2 * u * t * p1.y) + (t * t * p2.y)
-            val z = (u * u * p0.z) + (2 * u * t * p1.z) + (t * t * p2.z)
-
-            location.x = x
-            location.y = y
-            location.z = z
+            location.bezier(t, p0, p1, p2)
             particle.location(location).spawn()
 
             t += 0.05

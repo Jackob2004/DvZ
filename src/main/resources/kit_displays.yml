@@ -90,3 +90,13 @@ witch:
     - <gray>But focuses mainly on negative potion effects.
     - <gray>Its magic cauldron ability can collect enemies blood to produce
     - <gray>deadly unique potions.
+dragon:
+  icon: DRAGON_HEAD
+  name: <dark_red>Dragon Rider
+  description:
+    - <gray>Carries flamey sword but it is his dragon summoning ability
+    - <gray>that makes him unique. Flying on the dragon activates special
+    - <gray>mode in which you can cast spells by switching your slot.
+    - <gray>The summoned dragon lives for a certain amount of time which can be
+    - <gray>shortened by getting hit by enemy projectiles. Riding the dragon makes
+    - <gray>you immune to any damage.
