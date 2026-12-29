@@ -309,6 +309,7 @@ class AttackState(
     }
 
     private fun createKitSelectionMenu(
+        ignoreWavesScheduler: Boolean = false,
         predicate: (KitType) -> Boolean = { !it.isHero && it.team == TeamType.ZOMBIE }
     ): PagerMenu {
         val basicZombieKits = KitType.entries
@@ -327,7 +328,7 @@ class AttackState(
             name = "<green>Open creeper upgrades menu"
         }
 
-        wavesScheduler.currentKit?.let {
+        if (!ignoreWavesScheduler) wavesScheduler.currentKit?.let {
             basicZombieKits.add(it)
         }
 
@@ -353,7 +354,7 @@ class AttackState(
                     if (keys.isEmpty()) return@handleClick
 
                     KitType.getByKey(keys.first())?.let { type ->
-                        if (type.isHero && !wavesScheduler.anyPlaysAvailable()) {
+                        if (!ignoreWavesScheduler && type.isHero && !wavesScheduler.anyPlaysAvailable()) {
                             player.sendMessage("<gray>This kit is no longer available")
                             return@handleClick
                         }
@@ -455,7 +456,7 @@ class AttackState(
     }
 
     override fun fullKitSelectionMenu(player: Player): Boolean {
-        createKitSelectionMenu { it.team == TeamType.ZOMBIE }.open(player)
+        createKitSelectionMenu(true) { it.team == TeamType.ZOMBIE }.open(player)
         return true
     }
 
