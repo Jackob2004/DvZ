@@ -30,11 +30,9 @@ import org.bukkit.event.EventHandler
 import org.bukkit.event.EventPriority
 import org.bukkit.event.block.Action
 import org.bukkit.event.block.BlockBreakEvent
-import org.bukkit.event.block.BlockExplodeEvent
 import org.bukkit.event.block.BlockPlaceEvent
 import org.bukkit.event.enchantment.PrepareItemEnchantEvent
 import org.bukkit.event.entity.EntityChangeBlockEvent
-import org.bukkit.event.entity.EntityExplodeEvent
 import org.bukkit.event.entity.EntityPickupItemEvent
 import org.bukkit.event.entity.PotionSplashEvent
 import org.bukkit.event.inventory.CraftItemEvent
@@ -45,7 +43,6 @@ import org.bukkit.inventory.EquipmentSlot
 import org.bukkit.inventory.ItemStack
 import org.bukkit.persistence.PersistentDataType
 import org.bukkit.potion.PotionEffectType
-import kotlin.math.PI
 import kotlin.random.Random
 
 private const val EQUIPMENT_COOLDOWN = 500L
@@ -65,7 +62,10 @@ class GameplayMechanicsHandler : CoreHandler {
         }
 
     companion object {
-        val UNPLACEABLE_KEY = NamespacedKey(DvZ.INSTANCE, "unplaceable")
+        /**
+         * Blocks: placing item and  hanging(like dragon head) it
+         */
+        val UNPLACEABLE_KEY = NamespacedKey(DvZ.INSTANCE, "dvz-unplaceable")
 
         private val negativeEffects = arrayOf(
             PotionEffectType.POISON,
@@ -173,6 +173,16 @@ class GameplayMechanicsHandler : CoreHandler {
     @EventHandler
     fun onBlockPlace(event: BlockPlaceEvent) {
         if (event.itemInHand.persistentDataContainer.has(UNPLACEABLE_KEY)) {
+            event.isCancelled = true
+        }
+    }
+
+    @EventHandler
+    fun onUseUnplaceable(event: PlayerInteractEvent) {
+        if (event.action != Action.RIGHT_CLICK_BLOCK) return
+
+        val item = event.item ?: return
+        if (item.persistentDataContainer.has(UNPLACEABLE_KEY)) {
             event.isCancelled = true
         }
     }

@@ -69,6 +69,7 @@ import org.bukkit.event.entity.FoodLevelChangeEvent
 import org.bukkit.event.entity.PlayerDeathEvent
 import org.bukkit.event.inventory.InventoryOpenEvent
 import org.bukkit.event.inventory.InventoryType
+import org.bukkit.event.player.PlayerDropItemEvent
 import org.bukkit.event.player.PlayerInteractEvent
 import org.bukkit.event.player.PlayerJoinEvent
 import org.bukkit.event.player.PlayerQuitEvent
@@ -629,6 +630,14 @@ class AttackState(
         if (GameManager.getPlayerTeam(player) != TeamType.ZOMBIE) return
 
         event.isCancelled = true
+    }
+
+    @EventHandler
+    fun onItemDrop(e: PlayerDropItemEvent) {
+        val player = e.player
+        if (GameManager.getPlayerTeam(player) != TeamType.ZOMBIE) return
+
+        e.isCancelled = true
     }
 
     @EventHandler

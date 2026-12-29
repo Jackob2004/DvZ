@@ -276,7 +276,7 @@ class DragonRider(internalName: String, owner: UUID, isHero: Boolean) : BaseKit(
         if (dragonCtx == null) return
 
         val slot = e.newSlot + 1
-        e.player.inventory.heldItemSlot = 8
+        e.isCancelled = true
 
         if (slot == currAction || slot !in 0..<dragonActions.size) return
 
